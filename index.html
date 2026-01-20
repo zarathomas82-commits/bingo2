@@ -1,0 +1,599 @@
+<!DOCTYPE html> 
+
+<html lang="en"> 
+
+<head> 
+
+    <meta charset="UTF-8"> 
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <title>VHG Immunization Process Swimlane</title> 
+
+    <script src="https://cdn.tailwindcss.com"></script> 
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"> 
+
+    <style> 
+
+        body { 
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+
+            background-color: #f8fafc; 
+
+        } 
+
+         
+
+        /* Custom Scrollbar */ 
+
+        ::-webkit-scrollbar { 
+
+            height: 8px; 
+
+            width: 8px; 
+
+        } 
+
+        ::-webkit-scrollbar-track { 
+
+            background: #f1f1f1; 
+
+        } 
+
+        ::-webkit-scrollbar-thumb { 
+
+            background: #cbd5e1; 
+
+            border-radius: 4px; 
+
+        } 
+
+        ::-webkit-scrollbar-thumb:hover { 
+
+            background: #94a3b8; 
+
+        } 
+
+ 
+
+        .swimlane-row { 
+
+            min-height: 180px; 
+
+            border-bottom: 1px solid #e2e8f0; 
+
+            position: relative; 
+
+        } 
+
+ 
+
+        .swimlane-header { 
+
+            position: sticky; 
+
+            left: 0; 
+
+            z-index: 20; 
+
+            background: white; 
+
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05); 
+
+        } 
+
+ 
+
+        /* Connecting Lines Logic - Simplified for Grid */ 
+
+        .arrow-right::after { 
+
+            content: ''; 
+
+            position: absolute; 
+
+            right: -2rem; 
+
+            top: 50%; 
+
+            width: 2rem; 
+
+            height: 2px; 
+
+            background: #cbd5e1; 
+
+            z-index: 1; 
+
+        } 
+
+ 
+
+        .arrow-down::after { 
+
+            content: ''; 
+
+            position: absolute; 
+
+            bottom: -30px; /* Adjust based on gap */ 
+
+            left: 50%; 
+
+            width: 2px; 
+
+            height: 30px; 
+
+            background: #cbd5e1; 
+
+            z-index: 1; 
+
+        } 
+
+         
+
+        .process-card { 
+
+            transition: all 0.3s ease; 
+
+        } 
+
+        .process-card:hover { 
+
+            transform: translateY(-2px); 
+
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); 
+
+        } 
+
+ 
+
+        /* Loop Badge Animation */ 
+
+        @keyframes pulse-border { 
+
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); } 
+
+            70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); } 
+
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } 
+
+        } 
+
+        .loop-indicator { 
+
+            animation: pulse-border 2s infinite; 
+
+        } 
+
+    </style> 
+
+</head> 
+
+<body class="p-4 md:p-8"> 
+
+ 
+
+    <div class="max-w-7xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden border border-slate-200"> 
+
+         
+
+        <!-- Header --> 
+
+        <div class="bg-slate-800 text-white p-6 flex justify-between items-center"> 
+
+            <div> 
+
+                <h1 class="text-2xl font-bold">VHG Immunization Screening Process</h1> 
+
+                <p class="text-slate-300 text-sm mt-1">Swimlane Flowchart based on "VHG touchpoints"</p> 
+
+            </div> 
+
+            <div class="flex gap-4 text-xs font-mono"> 
+
+                <div class="flex items-center gap-2"> 
+
+                    <div class="w-3 h-3 rounded-full bg-blue-100 border border-blue-500"></div> Start/End 
+
+                </div> 
+
+                <div class="flex items-center gap-2"> 
+
+                    <div class="w-3 h-3 rounded bg-white border border-slate-300"></div> Task 
+
+                </div> 
+
+                <div class="flex items-center gap-2"> 
+
+                    <div class="w-3 h-3 rounded bg-amber-50 border border-amber-300"></div> Loop 
+
+                </div> 
+
+            </div> 
+
+        </div> 
+
+ 
+
+        <!-- Swimlane Container --> 
+
+        <div class="overflow-x-auto"> 
+
+            <div class="min-w-[1200px] grid grid-cols-[150px_repeat(8,1fr)] bg-slate-50 relative"> 
+
+ 
+
+                <!-- 1. VHG Swimlane --> 
+
+                <div class="swimlane-header bg-slate-100 p-4 font-bold text-slate-700 flex items-center justify-center border-b border-r border-slate-200"> 
+
+                    <div class="text-center"> 
+
+                        <div class="bg-indigo-600 text-white w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-2"> 
+
+                            <i class="fas fa-building"></i> 
+
+                        </div> 
+
+                        VHG Client 
+
+                    </div> 
+
+                </div> 
+
+                <div class="swimlane-row col-span-8 flex items-center px-4 relative bg-white/50"> 
+
+                     
+
+                    <!-- Step 1 --> 
+
+                    <div class="absolute left-4 top-1/2 -translate-y-1/2 z-10"> 
+
+                        <div class="process-card w-48 bg-blue-50 border-2 border-blue-500 rounded-xl p-3 shadow-sm"> 
+
+                            <div class="text-xs font-bold text-blue-600 uppercase mb-1">Start</div> 
+
+                            <p class="text-sm text-slate-700 font-medium">Share staff list & new starters with Spire OH</p> 
+
+                            <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-slate-400"> 
+
+                                <i class="fas fa-arrow-down"></i> 
+
+                            </div> 
+
+                        </div> 
+
+                    </div> 
+
+ 
+
+                </div> 
+
+ 
+
+                <!-- 2. Clinical Admin Swimlane --> 
+
+                <div class="swimlane-header bg-slate-100 p-4 font-bold text-slate-700 flex items-center justify-center border-b border-r border-slate-200"> 
+
+                    <div class="text-center"> 
+
+                        <div class="bg-emerald-600 text-white w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-2"> 
+
+                            <i class="fas fa-user-cog"></i> 
+
+                        </div> 
+
+                        Clinical Admin 
+
+                    </div> 
+
+                </div> 
+
+                <div class="swimlane-row col-span-8 relative bg-white"> 
+
+                     
+
+                    <!-- Connections SVG Layer --> 
+
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" xmlns="http://www.w3.org/2000/svg"> 
+
+                        <!-- Step 2 to 3 --> 
+
+                        <path d="M 120 90 L 260 90" stroke="#cbd5e1" stroke-width="2" fill="none" marker-end="url(#arrowhead)" /> 
+
+                         <!-- Step 3 to 4 (Down) --> 
+
+                         <path d="M 330 130 L 330 200" stroke="#cbd5e1" stroke-width="2" fill="none" marker-end="url(#arrowhead)" /> 
+
+                         <!-- Step 5 to 6 (Down) --> 
+
+                         <path d="M 520 130 L 520 200" stroke="#cbd5e1" stroke-width="2" fill="none" marker-end="url(#arrowhead)" /> 
+
+                         <!-- From External (Up) --> 
+
+                         <path d="M 700 350 L 700 130" stroke="#cbd5e1" stroke-width="2" fill="none" stroke-dasharray="5,5" marker-end="url(#arrowhead)" /> 
+
+                         <!-- To Nurse Loop --> 
+
+                         <path d="M 760 90 L 860 200" stroke="#cbd5e1" stroke-width="2" fill="none" marker-end="url(#arrowhead)" /> 
+
+                         <!-- Final Cert --> 
+
+                         <path d="M 1000 280 L 1000 130" stroke="#cbd5e1" stroke-width="2" fill="none" marker-end="url(#arrowhead)" /> 
+
+                         
+
+                        <defs> 
+
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"> 
+
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#cbd5e1" /> 
+
+                            </marker> 
+
+                        </defs> 
+
+                    </svg> 
+
+ 
+
+                    <!-- Step 2: Input Data --> 
+
+                    <div class="absolute left-4 top-1/2 -translate-y-1/2 z-10"> 
+
+                        <div class="process-card w-40 bg-white border border-slate-300 rounded-lg p-3 shadow-sm"> 
+
+                            <p class="text-xs text-slate-800">Input data to Orchid & add to triage list</p> 
+
+                            <span class="mt-2 inline-block px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] rounded-full font-mono"><i class="far fa-clock"></i> 3m</span> 
+
+                        </div> 
+
+                    </div> 
+
+ 
+
+                    <!-- Step 3: Questionnaire --> 
+
+                    <div class="absolute left-64 top-1/2 -translate-y-1/2 z-10"> 
+
+                        <div class="process-card w-44 bg-white border border-slate-300 rounded-lg p-3 shadow-sm"> 
+
+                            <p class="text-xs text-slate-800">Process Questionnaire, upload evidence & update list</p> 
+
+                            <span class="mt-2 inline-block px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] rounded-full font-mono"><i class="far fa-clock"></i> 3m</span> 
+
+                        </div> 
+
+                    </div> 
+
+ 
+
+                    <!-- Step 5: Booking --> 
+
+                    <div class="absolute left-[450px] top-1/2 -translate-y-1/2 z-10"> 
+
+                        <div class="process-card w-44 bg-white border border-slate-300 rounded-lg p-3 shadow-sm border-l-4 border-l-emerald-400"> 
+
+                            <div class="text-[10px] text-emerald-600 font-bold mb-1">PHONE BOOKING</div> 
+
+                            <p class="text-xs text-slate-800">Book appt via FluXpress, Masta, Bank Nurse, or Acorn</p> 
+
+                        </div> 
+
+                    </div> 
+
+ 
+
+                     <!-- Step 7: Process Results --> 
+
+                     <div class="absolute left-[640px] top-1/2 -translate-y-1/2 z-10"> 
+
+                        <div class="process-card w-40 bg-white border border-slate-300 rounded-lg p-3 shadow-sm"> 
+
+                            <p class="text-xs text-slate-800">Add results to record & update triage code</p> 
+
+                            <span class="mt-2 inline-block px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] rounded-full font-mono"><i class="far fa-clock"></i> 5-10m</span> 
+
+                        </div> 
+
+                    </div> 
+
+ 
+
+                    <!-- Step 10: Final --> 
+
+                    <div class="absolute right-8 top-1/2 -translate-y-1/2 z-10"> 
+
+                        <div class="process-card w-44 bg-green-50 border-2 border-green-500 rounded-xl p-3 shadow-sm"> 
+
+                            <div class="text-xs font-bold text-green-700 uppercase mb-1">Complete</div> 
+
+                            <p class="text-xs text-slate-800">Issue Certificate, Inform HR & Line Manager</p> 
+
+                            <span class="mt-2 inline-block px-2 py-0.5 bg-white text-green-700 text-[10px] rounded-full font-mono"><i class="far fa-clock"></i> 5m</span> 
+
+                        </div> 
+
+                    </div> 
+
+ 
+
+                </div> 
+
+ 
+
+                <!-- 3. Nurse Swimlane --> 
+
+                <div class="swimlane-header bg-slate-100 p-4 font-bold text-slate-700 flex items-center justify-center border-b border-r border-slate-200"> 
+
+                    <div class="text-center"> 
+
+                        <div class="bg-rose-500 text-white w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-2"> 
+
+                            <i class="fas fa-user-nurse"></i> 
+
+                        </div> 
+
+                        Nurse 
+
+                    </div> 
+
+                </div> 
+
+                <div class="swimlane-row col-span-8 relative bg-white/50"> 
+
+ 
+
+                     <!-- Connections SVG Layer --> 
+
+                     <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" xmlns="http://www.w3.org/2000/svg"> 
+
+                        <!-- Triage to Booking --> 
+
+                        <path d="M 380 90 L 450 40" stroke="#cbd5e1" stroke-width="2" fill="none" marker-end="url(#arrowhead)" /> 
+
+                         
+
+                        <!-- Loop Back --> 
+
+                        <path d="M 940 125 L 940 160 L 620 160 L 620 60" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,5" fill="none" marker-end="url(#arrowhead)" /> 
+
+ 
+
+                         <!-- Loop Forward --> 
+
+                         <path d="M 970 90 L 1020 40" stroke="#cbd5e1" stroke-width="2" fill="none" marker-end="url(#arrowhead)" /> 
+
+                    </svg> 
+
+ 
+
+                    <!-- Step 4: Triage --> 
+
+                    <div class="absolute left-[260px] top-1/2 -translate-y-1/2 z-10"> 
+
+                        <div class="process-card w-52 bg-white border border-slate-300 rounded-lg p-3 shadow-sm border-l-4 border-l-rose-400"> 
+
+                            <div class="text-[10px] text-rose-500 font-bold mb-1">TWICE WEEKLY</div> 
+
+                            <p class="text-xs text-slate-800">Review evidence, establish outstanding items, update grid</p> 
+
+                            <span class="mt-2 inline-block px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] rounded-full font-mono"><i class="far fa-clock"></i> 30m</span> 
+
+                        </div> 
+
+                    </div> 
+
+ 
+
+                     <!-- Step 8: Review Results (Loop) --> 
+
+                     <div class="absolute left-[830px] top-1/2 -translate-y-1/2 z-10"> 
+
+                        <div class="process-card loop-indicator w-48 bg-amber-50 border border-amber-300 rounded-lg p-3 shadow-sm"> 
+
+                            <div class="flex justify-between items-start"> 
+
+                                <div class="text-[10px] text-amber-600 font-bold mb-1">DECISION LOOP</div> 
+
+                                <i class="fas fa-sync text-amber-400 text-xs"></i> 
+
+                            </div> 
+
+                            <p class="text-xs text-slate-800">Review results & determine next steps.</p> 
+
+                            <p class="text-[10px] text-slate-500 mt-1 italic">Repeats up to 8 times</p> 
+
+                            <span class="mt-2 inline-block px-2 py-0.5 bg-white text-slate-500 text-[10px] rounded-full font-mono"><i class="far fa-clock"></i> 10m</span> 
+
+                        </div> 
+
+                    </div> 
+
+ 
+
+                    <!-- Step 9: Finalize --> 
+
+                    <div class="absolute right-[140px] top-1/2 -translate-y-1/2 z-10"> 
+
+                        <div class="process-card w-40 bg-white border border-slate-300 rounded-lg p-3 shadow-sm"> 
+
+                            <p class="text-xs text-slate-800">Update live grid: <br><b>Course Complete</b></p> 
+
+                        </div> 
+
+                    </div> 
+
+ 
+
+                </div> 
+
+ 
+
+                <!-- 4. External Swimlane --> 
+
+                <div class="swimlane-header bg-slate-100 p-4 font-bold text-slate-700 flex items-center justify-center border-r border-slate-200"> 
+
+                    <div class="text-center"> 
+
+                        <div class="bg-slate-500 text-white w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-2"> 
+
+                            <i class="fas fa-hospital-user"></i> 
+
+                        </div> 
+
+                        Provider 
+
+                    </div> 
+
+                </div> 
+
+                <div class="swimlane-row col-span-8 relative bg-slate-50/50"> 
+
+                     
+
+                     <!-- Step 6: Appt --> 
+
+                     <div class="absolute left-[580px] top-1/2 -translate-y-1/2 z-10"> 
+
+                        <div class="process-card w-44 bg-white border border-slate-300 rounded-lg p-3 shadow-sm border-dashed border-2"> 
+
+                            <div class="text-[10px] text-slate-500 font-bold mb-1">EXTERNAL</div> 
+
+                            <p class="text-xs text-slate-800">Clinic/Appointment held (Masta, etc.)</p> 
+
+                            <p class="text-xs text-slate-600 mt-1">Email results to generic inbox</p> 
+
+                        </div> 
+
+                    </div> 
+
+ 
+
+                </div> 
+
+ 
+
+            </div> 
+
+        </div> 
+
+ 
+
+        <div class="bg-slate-50 p-4 text-center text-xs text-slate-400 border-t border-slate-200"> 
+
+            Scroll horizontally to view the full process timeline &rarr; 
+
+        </div> 
+
+ 
+
+    </div> 
+
+ 
+
+</body> 
+
+</html> 
